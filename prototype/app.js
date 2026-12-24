@@ -129,15 +129,15 @@ $('showPieces').addEventListener('click', () => { removed = null; drawList(); $(
 /* Cards */
 const BACKS = [
   ...PHOTOS.map((p) => ({ ...p, ink: '#15201f' })),
-  { name: 'Paper', color: '#f6f6f1', ink: '#1b2325' },
-  { name: 'Teal', color: '#17616b', ink: '#ffffff' },
-  { name: 'Red', color: '#b93522', ink: '#ffffff' },
-  { name: 'Night', color: '#14201f', ink: '#eef2f1' },
+  { name: 'White', color: '#ffffff', ink: '#1b1f22' },
+  { name: 'Typewriter blue', color: '#1d4650', ink: '#ffffff' },
+  { name: 'Leaf green', color: '#24452f', ink: '#ffffff' },
+  { name: 'Charcoal', color: '#1b1f22', ink: '#ffffff' },
 ];
 const FONTS = [
-  { name: 'Serif', css: 'Newsreader, Georgia, serif' },
-  { name: 'Sans', css: '"Hanken Grotesk", system-ui, sans-serif' },
   { name: 'Typewriter', css: '"Courier Prime", "Courier New", monospace' },
+  { name: 'Sans', css: '"Source Sans Pro", sans-serif' },
+  { name: 'Serif', css: 'Newsreader, Georgia, serif' },
 ];
 const SHAPES = [{ name: 'Square', h: 1080 }, { name: 'Story', h: 1920 }];
 const pick = { bgs: 0, fonts: 0, shapes: 0 };
@@ -206,6 +206,7 @@ async function drawCard() {
   const [img] = await Promise.all([
     back.src ? image(back.src) : null,
     document.fonts.load(`40px ${font}`).catch(() => {}),
+    document.fonts.load('30px "Source Sans Pro"').catch(() => {}),
   ]);
   if (mine !== turn) return; // a newer choice is already being drawn
 
@@ -236,7 +237,7 @@ async function drawCard() {
   ctx.textBaseline = 'middle';
   const top = M + (room - lines.length * size * LEAD) / 2;
   lines.forEach((l, i) => ctx.fillText(l, M, top + (i + 0.5) * size * LEAD));
-  ctx.font = '30px "Hanken Grotesk", system-ui, sans-serif';
+  ctx.font = '30px "Source Sans Pro", sans-serif';
   ctx.fillText('gush.anbuu.in', M, H - M + 10);
 
   $('note').textContent = cut
