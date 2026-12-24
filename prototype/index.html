@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gush writing prototype</title>
+<meta name="claude:search" content="A clickable prototype of Gush, a writing prompts app. A person gets a story, poem or word prompt, writes beneath it, and turns the piece into a square or tall image card with a photo or colour background. Drafts are kept in the browser. Teal prompt area above a plain writing sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--band:light-dark(#17616b,#0d3339);--on:#fff;--sheet:light-dark(#fdfdfb,#15191a);--ink:light-dark(#1b2325,#e9eceb);
+--soft:light-dark(#59666a,#a0abad);--line:light-dark(#d9dedd,#30393b);--key:#c93a26;
+--serif:Newsreader,Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--sheet);color:var(--ink);font:16px/1.5 var(--sans)}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:none;cursor:pointer}
+button:focus-visible,label:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.main{background:var(--key);color:#fff;font-weight:600}
+.wrap{width:100%;max-width:820px;margin:auto;padding-inline:20px}
+
+header{background:var(--band);color:var(--on)}
+nav{display:flex;align-items:center;gap:4px;padding:10px 12px 10px 20px}
+nav b{font:500 26px/1 var(--serif);margin-right:auto}
+#prompt{font:400 clamp(28px,5.2vw,48px)/1.12 var(--serif);margin:0;text-wrap:balance;min-height:2.24em;display:flex;align-items:end}
+#gloss{margin:8px 0 0;min-height:1.5em;color:#d5e6e8}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-block:16px 20px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer}
+.pick label:has(:checked){background:#fff;color:#0d3339;font-weight:600}
+.pick button{margin-left:auto;border:1px solid #ffffff80}
+
+main{display:grid}
+textarea{display:block;width:100%;height:100%;resize:none;border:0;outline:0;background:none;font:400 21px/1.6 var(--serif);
+padding-block:28px;padding-inline:max(20px,calc((100vw - 780px)/2))}
+textarea::placeholder{color:var(--soft);opacity:1}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+#status{margin-right:auto;color:var(--soft);font-size:15px}
+
+dialog{border:0;padding:0;background:var(--sheet);color:var(--ink);width:min(980px,100%);max-width:100%;max-height:100%;border-radius:10px}
+dialog::backdrop{background:#0009}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0 24px}
+h2{font:500 28px/1.1 var(--serif);margin:0}
+#maker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:16px 24px 24px}
+.view{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:min(66vh,540px)}
+canvas{max-width:100%;max-height:100%;box-shadow:0 2px 14px #0004}
+.opts{display:grid;gap:20px;align-content:start}
+.opts label{cursor:pointer;border-radius:6px}
+.sw label{width:52px;height:52px;background-size:cover;border:1px solid var(--soft)}
+.sw label:has(:checked){outline:3px solid var(--ink);outline-offset:2px}
+.sw fieldset,.sw{gap:10px}
+.seg label{display:grid;place-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line)}
+.seg label:has(:checked){border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.act{display:flex;gap:8px}.act button{flex:1}.plain{border:1px solid var(--soft)}
+#note{margin:0;color:var(--soft);font-size:15px}
+#list{list-style:none;margin:0;padding:8px 24px 0;max-height:60vh;overflow:auto}
+#list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#list .open{flex:1;text-align:left;padding:12px 0;overflow:hidden}
+#list .open span{display:block;font:400 19px/1.35 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list small{font-size:14px;color:var(--soft)}
+.foot{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:12px 24px}
+#pieces{max-width:620px}
+@media(max-width:640px){
+nav{padding-block:4px}.pick{padding-block:10px 14px}.pick label{padding-inline:12px}.pick button{padding-inline:12px}
+textarea{padding-block:18px;font-size:19px}
+dialog{min-height:100%;border-radius:0}
+#maker{grid-template-columns:minmax(0,1fr);gap:18px;padding:12px 20px 20px}.view{height:42vh}.opts{gap:14px}
+.sw label{width:44px;height:44px}}
+@media(max-height:560px){#prompt{font-size:24px;min-height:0}#gloss:empty{display:none}.pick{padding-block:6px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><b>Gush</b><button id="new">New piece</button><button id="showPieces">Your pieces</button></nav>
+  <div class="wrap">
+    <h1 id="prompt" aria-live="polite"></h1>
+    <p id="gloss"></p>
+    <div class="pick">
+      <fieldset aria-label="Kind of prompt">
+        <label><input type="radio" name="kind" id="k-story" value="story">Story</label>
+        <label><input type="radio" name="kind" id="k-poem" value="poem">Poem</label>
+        <label><input type="radio" name="kind" id="k-word" value="word">Word</label>
+      </fieldset>
+      <button id="another">Another prompt</button>
+    </div>
+  </div>
+</header>
+<main><textarea id="text" aria-label="Your writing" placeholder="Start writing…"></textarea></main>
+<footer><div class="wrap"><span id="status" role="status"></span><button class="main" id="make">Make a card</button></div></footer>
+
+<dialog id="card" aria-labelledby="cardT">
+  <div class="top"><h2 id="cardT">Make a card</h2><button data-close>Close</button></div>
+  <div id="maker">
+    <div class="view"><canvas id="canvas" role="img" aria-label="Preview of your card"></canvas></div>
+    <div class="opts">
+      <fieldset class="sw" id="bgs"><legend>Background</legend></fieldset>
+      <fieldset class="seg" id="fonts"><legend>Lettering</legend></fieldset>
+      <fieldset class="seg" id="shapes"><legend>Shape</legend></fieldset>
+      <p id="note" role="status"></p>
+      <div class="act"><button class="main" id="save">Download</button><button class="plain" id="share" hidden>Share</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="pieces" aria-labelledby="piecesT">
+  <div class="top"><h2 id="piecesT">Your pieces</h2><button data-close>Close</button></div>
+  <ul id="list"></ul>
+  <div class="foot"><span id="gone" role="status"></span><button class="plain" id="undo" hidden>Undo</button></div>
+</dialog>
+
+<script src="photos.js"></script>
+<script src="prompts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
