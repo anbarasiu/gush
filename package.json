@@ -1,42 +1,41 @@
 {
   "name": "gush",
   "description": "Writing inspiration prompts app to help writers overcome writer's block",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "author": "Anbarasi U <hi@anbuu.in>",
-  "dependencies": {
-    "gatsby": "^2.19.5",
-    "gatsby-plugin-manifest": "^2.2.38",
-    "gatsby-plugin-offline": "^3.1.4",
-    "gatsby-plugin-react-helmet": "^3.1.21",
-    "gatsby-plugin-sass": "^2.1.27",
-    "gatsby-plugin-segment-js": "^3.1.0",
-    "node-sass": "^4.13.1",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-helmet": "^5.2.1"
-  },
-  "keywords": [
-    "writing-prompts",
-    "creative-writing",
-    "writers-block",
-    "inspiration",
-    "writing-app",
-    "gatsby",
-    "pwa"
-  ],
   "license": "MIT",
-  "scripts": {
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write '**/*.js'",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "devDependencies": {
-    "prettier": "^1.19.1"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/anbarasiu/gush"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "deploy": "scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource/source-sans-pro": "^5.3.1",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "workbox-build": "^7.4.1"
   }
 }

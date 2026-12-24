@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+const repo = 'https://github.com/anbarasiu/gush';
+---
+<Base title="Make Gush better" description="How to add writing prompts, card backgrounds and features to Gush.">
+  <div class="page">
+    <header><a href="/"><Logo /></a></header>
+    <main class="panel">
+      <h1>Make Gush better</h1>
+      <h2>Add prompts</h2>
+      <p>Prompts are plain text files with one prompt per line. Edit one on GitHub and open a pull request.</p>
+      <ul>
+        <li><a href={`${repo}/blob/master/src/prompts/story.txt`}>Stories</a></li>
+        <li><a href={`${repo}/blob/master/src/prompts/poem.txt`}>Poems</a></li>
+        <li><a href={`${repo}/blob/master/src/prompts/word.txt`}>Words</a>, written as <code>Word: its meaning</code></li>
+      </ul>
+      <h2>Add card backgrounds</h2>
+      <p>Backgrounds are square photos, at least 1080 by 1080 pixels and free to reuse. Light, uncluttered ones work best behind text.</p>
+      <h2>Add features</h2>
+      <p>Gush is built with Astro and React. The code is at <a href={repo}>github.com/anbarasiu/gush</a>.</p>
+      <h2>Credits</h2>
+      <ul>
+        <li>Theme based on Dimension by <a href="https://html5up.net">HTML5 UP</a></li>
+        <li>Card photos from <a href="https://unsplash.com/collections/9972615/gush">Unsplash</a></li>
+        <li>Icon by <a href="https://www.flaticon.com/authors/freepik">Freepik</a></li>
+      </ul>
+      <p><a href="/">Back to writing</a></p>
+    </main>
+  </div>
+</Base>

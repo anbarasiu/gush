@@ -1,0 +1,75 @@
+---
+import '@fontsource/source-sans-pro/300.css';
+import '@fontsource/source-sans-pro/400.css';
+import '@fontsource/source-sans-pro/600.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/newsreader/400.css';
+import '../styles/global.css';
+
+interface Props { title: string; description?: string; noindex?: boolean; class?: string }
+const {
+  title,
+  description = "Gush is a writing inspiration prompts app to help writers overcome writer's block with creative prompts and ideas.",
+  noindex,
+  class: className,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Gush',
+  description,
+  url: Astro.site!.href,
+  applicationCategory: 'CreativeWork',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: {
+    '@type': 'Person',
+    name: 'Anbarasi U',
+    url: 'https://anbuu.in',
+    jobTitle: 'Software Engineer',
+    address: { '@type': 'PostalAddress', addressLocality: 'Frankfurt', addressCountry: 'Germany' },
+    sameAs: [
+      'https://github.com/anbarasiu',
+      'https://twitter.com/anbarasiu',
+      'https://anbuu.in',
+      'https://lit.anbuu.in',
+      'https://fluid.anbuu.in',
+      'https://fable.anbuu.in',
+    ],
+  },
+  genre: ['Creative Writing', 'Writing Prompts', 'Inspiration'],
+  inLanguage: 'en-US',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="writing prompts, creative writing, writer's block, inspiration, Anbarasi U, Anbu, writing app, creative prompts, storytelling, poetry prompts, writing inspiration" />
+    <meta name="author" content="Anbarasi U" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#1b1f22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Gush" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@anbarasiu" />
+    <link rel="icon" href="/icons/icon-32.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
+  </head>
+  <body class={className}>
+    <slot />
+    <script>
+      import '../lib/site';
+    </script>
+  </body>
+</html>
