@@ -1,46 +1,41 @@
 # Gush - Writing Inspiration Prompts
 
-**Live Site:** [gush.anbuu.in](https://gush.anbuu.in)
+**Live site:** [gush.anbuu.in](https://gush.anbuu.in)
 
-Gush is a writing inspiration prompts app to help writers overcome writer's block with creative prompts and ideas.
+Gush gives writers a prompt and a place to write, then turns the piece into an image card to share. Drafts are saved in the browser. There are no accounts and no server.
 
-## About
+## Adding prompts
 
-Gush provides creative writing prompts to inspire writers, poets, and storytellers. Whether you're facing writer's block or just looking for fresh ideas, Gush offers diverse prompts to get your creative juices flowing.
+Prompts are in `src/prompts/`, one per line. Word prompts are written as `Word: its meaning`. Lines starting with `#` are ignored.
 
-## Technology Stack
+## Development
 
-- **Gatsby** - React-based static site generator
-- **React** - UI framework
-- **React Helmet** - SEO and meta tag management
-- **Sass** - CSS preprocessing
-- **PWA** - Progressive Web App capabilities
-- **Segment** - Analytics integration
-
-## Local Development
+Needs Node 22.12 or later.
 
 ```bash
-# Clone the repository
-git clone https://github.com/anbarasiu/gush.git
-cd gush
-
-# Install dependencies
 npm install
-
-# Run development server
-npm start
-
-# Build for production
-npm run build
+npm start        # http://localhost:4321
+npm run build    # type check, then build to dist/
+npm test         # browser tests against the built site
 ```
 
-The dev site will be available at `http://localhost:8000`
+The tests need a browser the first time: `npx playwright install chromium`.
+
+## Structure
+
+- `src/components/` - React components: the writing screen, card maker and saved pieces
+- `src/lib/` - prompts, drafts, text wrapping and card drawing
+- `src/pages/` - Astro pages
+- `astro.config.mjs` - also generates the service worker that makes the site work offline
 
 ## Deployment
 
 ```bash
-npm run build
+npm run deploy
 ```
 
-The production build will be in the `public/` directory, ready to deploy to GitHub Pages or any static hosting service.
+This builds the site and pushes it to the `docs/` folder of the `gh-pages` branch, which GitHub Pages serves.
 
+## Credits
+
+Theme based on Dimension by [HTML5 UP](https://html5up.net). Card photos from [Unsplash](https://unsplash.com/collections/9972615/gush). Icon by [Freepik](https://www.flaticon.com/authors/freepik).
